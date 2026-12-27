@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_dark_emerald_screen">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottomNavKudos"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Top Header -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/btnBackKudos"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_dark_glass_card"
+                    android:gravity="center"
+                    android:text="≡"
+                    android:textColor="@color/white"
+                    android:textSize="20sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.14"
+                        android:text="TEAM APPRECIATION"
+                        android:textColor="@color/teal_bright"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kudos Wall"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnSearchKudos"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:layout_alignParentEnd="true"
+                    android:background="@drawable/bg_dark_glass_card"
+                    android:gravity="center"
+                    android:text="⌕"
+                    android:textColor="@color/white"
+                    android:textSize="20sp" />
+            </RelativeLayout>
+
+            <!-- Toggleable Search Bar -->
+            <EditText
+                android:id="@+id/etSearchKudos"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_dark_glass_card"
+                android:hint="Search kudos by teammate, badge or keyword..."
+                android:paddingHorizontal="14dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/text_light_muted"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <!-- Team Spirit Radiant Card (Exact Image 1) -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_dark_glass_card"
+                android:padding="18dp">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Team spirit"
+                        android:textColor="@color/text_light_secondary"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Radiant"
+                        android:textColor="#38BDF8"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvWeeklyKudosCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="31 kudos this week"
+                        android:textColor="@color/text_light_muted"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- Rounded Square Avatar Stack (PS, JL, MS, +8) -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:orientation="horizontal">
+
+                    <TextView android:layout_width="32dp" android:layout_height="32dp" android:background="@drawable/bg_teal_pill_btn" android:gravity="center" android:text="PS" android:textColor="@color/white" android:textSize="10sp" android:textStyle="bold" />
+                    <TextView android:layout_width="32dp" android:layout_height="32dp" android:layout_marginStart="-4dp" android:background="@drawable/bg_teal_pill_btn" android:gravity="center" android:text="JL" android:textColor="@color/white" android:textSize="10sp" android:textStyle="bold" />
+                    <TextView android:layout_width="32dp" android:layout_height="32dp" android:layout_marginStart="-4dp" android:background="@drawable/bg_teal_pill_btn" android:gravity="center" android:text="MS" android:textColor="@color/white" android:textSize="10sp" android:textStyle="bold" />
+                    <TextView android:layout_width="32dp" android:layout_height="32dp" android:layout_marginStart="-4dp" android:background="@drawable/bg_dark_pill_btn" android:gravity="center" android:text="+8" android:textColor="@color/text_light_secondary" android:textSize="10sp" android:textStyle="bold" />
+                </LinearLayout>
+            </RelativeLayout>
+
+            <!-- Give Someone Kudos Card -->
+            <RelativeLayout
+                android:id="@+id/btnGiveSomeoneKudos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_dark_glass_card"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/plusBadgeKudos"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_teal_pill_btn"
+                    android:gravity="center"
+                    android:text="+"
+                    android:textColor="#06211B"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@id/plusBadgeKudos"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Give someone kudos"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Make their day in under a minute"
+                        android:textColor="@color/text_light_secondary"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="›"
+                    android:textColor="@color/text_light_secondary"
+                    android:textSize="22sp" />
+            </RelativeLayout>
+
+            <!-- Celebrating Your Team Header -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Celebrating your team"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="Most recent"
+                    android:textColor="@color/text_light_muted"
+                    android:textSize="11sp" />
+            </RelativeLayout>
+
+            <!-- Dynamic Kudos Cards Feed -->
+            <LinearLayout
+                android:id="@+id/kudosFeedContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Exact Bottom Navigation Bar from Image 2 (Crisp Vector Icons + Top Active Indicator) -->
+    <LinearLayout
+        android:id="@+id/bottomNavKudos"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_alignParentBottom="true"
+        android:background="#081C18"
+        android:elevation="12dp"
+        android:orientation="horizontal">
+
+        <!-- Home -->
+        <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_home" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Home" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Pulse -->
+        <LinearLayout android:id="@+id/navPulse" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_pulse" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Pulse" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Reset -->
+        <LinearLayout android:id="@+id/navReset" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_reset" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Reset" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Kudos (ACTIVE with Glowing Teal Line) -->
+        <LinearLayout android:id="@+id/navKudos" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2.5dp" android:layout_marginBottom="6dp" android:background="#2DD4BF" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_kudos" android:tint="#2DD4BF" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Kudos" android:textColor="#2DD4BF" android:textSize="10sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Career -->
+        <LinearLayout android:id="@+id/navCareer" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_career" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Career" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

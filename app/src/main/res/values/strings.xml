@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">PulseGuardHR</string>
+
+    <!-- Interactive Hamburger Menu Strings -->
+    <string name="menu_search_hint">🔍  Search...</string>
+    <string name="menu_close_icon">✕</string>
+    <string name="menu_home_icon">⌂</string>
+    <string name="menu_home_title">Home Dashboard</string>
+    <string name="menu_pulse_icon">♡</string>
+    <string name="menu_pulse_title">Daily Pulse</string>
+    <string name="menu_reset_icon">≋</string>
+    <string name="menu_reset_title">Quiet Space Reset</string>
+    <string name="menu_kudos_icon">☆</string>
+    <string name="menu_kudos_title">Kudos Wall</string>
+    <string name="menu_career_icon">▤</string>
+    <string name="menu_career_title">Career Growth</string>
+    <string name="menu_logout_icon">⎋</string>
+    <string name="menu_logout_title">Sign Out</string>
+    <string name="menu_arrow_icon">→</string>
+</resources>

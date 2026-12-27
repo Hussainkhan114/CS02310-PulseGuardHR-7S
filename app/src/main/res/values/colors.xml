@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Core Brand & Teal Accents -->
+    <color name="teal_primary">#0F9D8A</color>
+    <color name="teal_bright">#14B8A6</color>
+    <color name="teal_glow">#2DD4BF</color>
+    <color name="teal_cyan_active">#38BDF8</color>
+    <color name="teal_dark">#0B4F46</color>
+
+    <!-- Dark Emerald Obsidian Theme (Splash, Home, Pulse, Reset, Kudos) -->
+    <color name="dark_bg_start">#0C2621</color>
+    <color name="dark_bg_mid">#091B17</color>
+    <color name="dark_bg_end">#06120F</color>
+    <color name="dark_card_bg">#112823</color>
+    <color name="dark_card_border">#1E463E</color>
+    <color name="dark_pill_bg">#16362F</color>
+
+    <!-- Soft Mint Crystal Light Theme (Onboarding, Login, SignUp, Forgot, Career) -->
+    <color name="light_bg_mint">#F3FAF8</color>
+    <color name="light_card_white">#FFFFFF</color>
+    <color name="light_input_bg">#F8FBFA</color>
+    <color name="light_input_border">#DCE8E4</color>
+    <color name="light_team_box_bg">#EBF9F5</color>
+    <color name="light_team_box_border">#BDE8DC</color>
+
+    <!-- Text Colors -->
+    <color name="text_light_secondary">#94B5AD</color>
+    <color name="text_light_muted">#5E827A</color>
+    <color name="text_dark_primary">#0C2320</color>
+    <color name="text_dark_secondary">#5A726E</color>
+    <color name="text_dark_muted">#8FA39F</color>
+
+    <!-- Status & Badges -->
+    <color name="badge_gold_bg">#292516</color>
+    <color name="badge_gold_text">#FBBF24</color>
+    <color name="white">#FFFFFF</color>
+    <color name="ic_launcher_background">#071D18</color>
+</resources>

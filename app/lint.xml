@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <issue id="HardcodedText" severity="ignore" />
+    <issue id="SmallSp" severity="ignore" />
+    <issue id="TouchTargetSizeCheck" severity="ignore" />
+    <issue id="ContentDescription" severity="ignore" />
+    <issue id="Autofill" severity="ignore" />
+    <issue id="TextFields" severity="ignore" />
+    <issue id="RtlSymmetry" severity="ignore" />
+    <issue id="RtlHardcoded" severity="ignore" />
+    <issue id="TextContrastCheck" severity="ignore" />
+</lint>

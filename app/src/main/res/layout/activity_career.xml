@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/light_bg_mint">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottomNavCareer"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Dark Emerald Curved Header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_career_dark_header"
+                android:orientation="vertical"
+                android:padding="22dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/btnMenuCareer"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_dark_glass_card"
+                        android:gravity="center"
+                        android:text="☰"
+                        android:textColor="@color/white"
+                        android:textSize="16sp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerInParent="true"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.12"
+                            android:text="YOUR NEXT CHAPTER"
+                            android:textColor="@color/teal_bright"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Career Growth"
+                            android:textColor="@color/white"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/btnBellCareer"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_alignParentEnd="true"
+                        android:background="@drawable/bg_dark_glass_card"
+                        android:gravity="center"
+                        android:text="🔔"
+                        android:textSize="15sp" />
+                </RelativeLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Grow where\nyou already belong."
+                    android:textColor="@color/white"
+                    android:textSize="26sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Personalized internal opportunities based on your skills and goals."
+                    android:textColor="@color/text_light_secondary"
+                    android:textSize="12sp" />
+
+                <EditText
+                    android:id="@+id/etSearchRoles"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_dark_glass_card"
+                    android:hint="🔍  Search roles, skills or teams"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_light_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Light Mint Body -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- 72% Profile Card -->
+                <LinearLayout
+                    android:id="@+id/cardCareerProfile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_light_white_card"
+                    android:elevation="3dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:id="@+id/tvCareerProfilePercent"
+                        android:layout_width="68dp"
+                        android:layout_height="68dp"
+                        android:background="@drawable/bg_team_details_box"
+                        android:gravity="center"
+                        android:text="72%\nprofile"
+                        android:textColor="@color/text_dark_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.1"
+                            android:text="CAREER PROFILE"
+                            android:textColor="@color/teal_primary"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Unlock better matches"
+                            android:textColor="@color/text_dark_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Add 2 more skills to sharpen your recommendations."
+                            android:textColor="@color/text_dark_secondary"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Complete profile   →"
+                            android:textColor="@color/teal_primary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- RECOMMENDED FOR YOU -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.1"
+                            android:text="RECOMMENDED FOR YOU"
+                            android:textColor="@color/teal_primary"
+                            android:textSize="10sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Internal opportunities"
+                            android:textColor="@color/text_dark_primary"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvSeeAllRoles"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true"
+                        android:text="See all"
+                        android:textColor="@color/teal_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <!-- Horizontal Role Cards -->
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <!-- Role Card 1 -->
+                        <LinearLayout
+                            android:id="@+id/cardRole1"
+                            android:layout_width="240dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="12dp"
+                            android:background="@drawable/bg_light_white_card"
+                            android:elevation="3dp"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/bg_teal_pill_btn" android:gravity="center" android:text="💼" android:textSize="16sp" />
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:background="@drawable/bg_team_details_box" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="94% match" android:textColor="@color/teal_primary" android:textSize="11sp" android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="Design Systems" android:textColor="@color/teal_primary" android:textSize="11sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Senior Product Designer" android:textColor="@color/text_dark_primary" android:textSize="15sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Internal • Hybrid" android:textColor="@color/text_dark_secondary" android:textSize="11sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Leadership  •  Strategy  •  +2" android:textColor="@color/text_dark_muted" android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <!-- Role Card 2 -->
+                        <LinearLayout
+                            android:id="@+id/cardRole2"
+                            android:layout_width="240dp"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_light_white_card"
+                            android:elevation="3dp"
+                            android:orientation="vertical"
+                            android:padding="16dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView android:layout_width="38dp" android:layout_height="38dp" android:background="@drawable/bg_teal_pill_btn" android:gravity="center" android:text="💼" android:textSize="16sp" />
+                                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:background="@drawable/bg_team_details_box" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="87% match" android:textColor="@color/teal_primary" android:textSize="11sp" android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="People Experience" android:textColor="@color/teal_primary" android:textSize="11sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Culture Program Lead" android:textColor="@color/text_dark_primary" android:textSize="15sp" android:textStyle="bold" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Internal • Remote" android:textColor="@color/text_dark_secondary" android:textSize="11sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Leadership  •  Strategy  •  +2" android:textColor="@color/text_dark_muted" android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <!-- Mentorship Matching Card -->
+                <RelativeLayout
+                    android:id="@+id/cardMentorship"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_light_white_card"
+                    android:elevation="3dp"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/iconMentor"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:background="@drawable/bg_team_details_box"
+                        android:gravity="center"
+                        android:text="👥"
+                        android:textSize="18sp" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="12dp"
+                        android:layout_toEndOf="@id/iconMentor"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Mentorship matching"
+                            android:textColor="@color/text_dark_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Find a mentor inside your organization"
+                            android:textColor="@color/text_dark_secondary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:text="›"
+                        android:textColor="@color/text_dark_secondary"
+                        android:textSize="22sp" />
+                </RelativeLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom 5-Tab Navigation Bar (Same Crisp Vector Icons on Light Footer) -->
+    <LinearLayout
+        android:id="@+id/bottomNavCareer"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_alignParentBottom="true"
+        android:background="@color/white"
+        android:elevation="12dp"
+        android:orientation="horizontal">
+
+        <!-- Home -->
+        <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_home" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Home" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Pulse -->
+        <LinearLayout android:id="@+id/navPulse" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_pulse" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Pulse" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Reset -->
+        <LinearLayout android:id="@+id/navReset" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_reset" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Reset" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Kudos -->
+        <LinearLayout android:id="@+id/navKudos" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_kudos" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Kudos" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Career (ACTIVE) -->
+        <LinearLayout android:id="@+id/navCareer" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2.5dp" android:layout_marginBottom="6dp" android:background="@color/teal_primary" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_career" android:tint="@color/teal_primary" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Career" android:textColor="@color/teal_primary" android:textSize="10sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

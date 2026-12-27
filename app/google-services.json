@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "582210614058",
+    "project_id": "pulseguardhr",
+    "storage_bucket": "pulseguardhr.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:582210614058:android:7aa8195b8328d1fbb16453",
+        "android_client_info": {
+          "package_name": "com.example.pulseguardhr"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCtyc6tVzK-rgePhT9imp8mf24nsn7gXDs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

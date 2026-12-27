@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseGuardHR — HR Admin Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#051814] text-white min-h-screen flex font-sans">
+
+  <!-- Left Sticky Sidebar -->
+  <aside class="w-64 bg-[#071F1A] border-r border-emerald-900/70 flex flex-col justify-between p-5 shrink-0">
+    <div>
+      <!-- Brand Logo (Clickable -> Refreshes Page) -->
+      <div onclick="window.location.reload()" title="Click to refresh dashboard" class="flex items-center gap-3 mb-8 px-1 cursor-pointer hover:opacity-85 active:scale-95 transition">
+        <div class="w-10 h-10 rounded-xl bg-teal-600/30 border border-teal-400/50 flex items-center justify-center text-teal-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5.25-3.5 9.75-7 11-3.5-1.25-7-5.75-7-11V7l7-4z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-base tracking-tight text-white">PulseGuardHR</h1>
+          <p class="text-[11px] text-emerald-300/70">HR Admin Portal</p>
+        </div>
+      </div>
+
+      <!-- Interactive Navigation Links (Professional SVG Icons) -->
+      <nav id="sidebarNav" class="space-y-1.5 text-sm">
+        <button data-tab="all" class="nav-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-teal-600/25 border border-teal-500/40 text-teal-200 font-medium">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+          </svg>
+          Dashboard
+        </button>
+
+        <button data-tab="pulse" class="nav-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-300 hover:bg-emerald-900/40 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.5-6 4 12 2.5-6H21"/>
+          </svg>
+          Employee Pulse
+        </button>
+
+        <button data-tab="burnout" class="nav-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-300 hover:bg-emerald-900/40 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+          Burnout & Workload Alerts
+        </button>
+
+        <button data-tab="kudos" class="nav-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-300 hover:bg-emerald-900/40 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+          </svg>
+          Kudos Feed
+        </button>
+
+        <button data-tab="career" class="nav-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-300 hover:bg-emerald-900/40 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+          </svg>
+          Career Growth & Mobility
+        </button>
+
+        <button data-tab="ethics" class="nav-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-300 hover:bg-emerald-900/40 transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          HR Ethics & Compliance
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Admin Profile (Clickable) + Professional Sign Out Button -->
+    <div class="pt-4 border-t border-emerald-900/70 flex items-center justify-between gap-2">
+      <div id="adminProfileBtn" title="View Admin Profile" class="flex items-center gap-2.5 overflow-hidden cursor-pointer hover:bg-emerald-900/40 p-1.5 -ml-1.5 rounded-xl transition flex-1">
+        <div class="w-9 h-9 rounded-full bg-teal-700 flex items-center justify-center font-bold text-xs shrink-0">HR</div>
+        <div class="truncate">
+          <p id="adminNameDisplay" class="text-xs font-semibold text-white truncate">HR Director</p>
+          <p class="text-[10px] text-emerald-400">Admin</p>
+        </div>
+      </div>
+      <button id="logoutBtn" title="Sign Out" class="p-2 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 hover:bg-red-500/25 hover:border-red-400/50 transition shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col overflow-x-hidden">
+
+    <!-- Top Header Bar -->
+    <header class="bg-[#071F1A]/90 border-b border-emerald-900/70 px-6 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-10">
+      <div class="relative w-full max-w-md">
+        <input type="text" id="searchInput" placeholder="Search employee, mood, workload, note..."
+          class="w-full pl-9 pr-4 py-2 rounded-xl bg-[#0B2822] border border-emerald-800/70 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-teal-400" />
+        <svg class="w-4 h-4 text-gray-400 absolute left-3 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Body -->
+    <main class="p-6 space-y-6">
+
+      <!-- Back to Dashboard Button (Visible on sub-pages only) -->
+      <div id="backToDashboardBar" class="hidden">
+        <button id="backToDashboardBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0B2822] border border-emerald-800/80 hover:border-teal-400 text-xs font-medium text-teal-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Back to Dashboard
+        </button>
+      </div>
+
+      <!-- 5 Clickable KPI Cards Row -->
+      <section id="kpiSection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div data-target-tab="pulse" class="kpi-card cursor-pointer bg-[#0B2822] border border-emerald-800/60 hover:border-teal-400 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-teal-900/30 rounded-2xl p-4 transition">
+          <div class="flex justify-between items-center text-xs text-gray-300">
+            <span>Total Pulse Logs</span>
+            <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-5-3.87M9 20H4v-2a4 4 0 015-3.87m6-4a4 4 0 11-8 0 4 4 0 018 0zm6 0a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </div>
+          <h3 id="statEmployees" class="text-2xl font-bold mt-2">0</h3>
+          <p class="text-[11px] text-emerald-400 mt-1">Synced from daily_pulses</p>
+        </div>
+
+        <div data-target-tab="pulse" class="kpi-card cursor-pointer bg-[#0B2822] border border-emerald-800/60 hover:border-teal-400 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-teal-900/30 rounded-2xl p-4 transition">
+          <div class="flex justify-between items-center text-xs text-gray-300">
+            <span>Avg Pulse Score</span>
+            <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.5-6 4 12 2.5-6H21"/>
+            </svg>
+          </div>
+          <h3 id="statPulseScore" class="text-2xl font-bold mt-2">--%</h3>
+          <span id="statPulseTag" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300">Live Score</span>
+        </div>
+
+        <div data-target-tab="burnout" class="kpi-card cursor-pointer bg-[#0B2822] border border-amber-700/50 hover:border-amber-400 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-amber-900/30 rounded-2xl p-4 transition">
+          <div class="flex justify-between items-center text-xs text-gray-300">
+            <span>Critical Burnout Risk</span>
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+          </div>
+          <h3 id="statBurnout" class="text-2xl font-bold mt-2 text-amber-300">0 Alerts</h3>
+          <p class="text-[11px] text-amber-300/80 mt-1">Heavy workload / Low mood</p>
+        </div>
+
+        <div data-target-tab="kudos" class="kpi-card cursor-pointer bg-[#0B2822] border border-emerald-800/60 hover:border-teal-400 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-teal-900/30 rounded-2xl p-4 transition">
+          <div class="flex justify-between items-center text-xs text-gray-300">
+            <span>Kudos Exchanged</span>
+            <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+            </svg>
+          </div>
+          <h3 id="statKudos" class="text-2xl font-bold mt-2">0</h3>
+          <p class="text-[11px] text-gray-400 mt-1">Peer-to-peer morale boost</p>
+        </div>
+
+        <div data-target-tab="career" class="kpi-card cursor-pointer bg-[#0B2822] border border-emerald-800/60 hover:border-teal-400 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-teal-900/30 rounded-2xl p-4 transition">
+          <div class="flex justify-between items-center text-xs text-gray-300">
+            <span>Open Internal Roles</span>
+            <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 id="statRoles" class="text-2xl font-bold mt-2">0</h3>
+          <p class="text-[11px] text-gray-400 mt-1">Positions published</p>
+        </div>
+      </section>
+
+      <!-- Main Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Left 2 Columns -->
+        <div id="leftCol" class="lg:col-span-2 space-y-6">
+
+          <!-- Employee Daily Pulse & Retention Risk Monitor -->
+          <section id="pulseSection" class="bg-[#0B2822] border border-emerald-800/60 rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 id="pulseHeading" class="text-base font-bold">Employee Daily Pulse & Retention Risk Monitor</h2>
+                <p class="text-xs text-gray-400">Real-time mood, workload & pulse scores from PulseGuardHR Android app</p>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-[#071F1A] border border-emerald-800 text-xs text-teal-300 whitespace-nowrap">Live Feed</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-emerald-800/60 text-[11px] text-emerald-300 uppercase">
+                    <th class="py-2.5 px-2 whitespace-nowrap">Employee</th>
+                    <th class="py-2.5 px-2 whitespace-nowrap">Mood / Score</th>
+                    <th class="py-2.5 px-2 whitespace-nowrap">Workload</th>
+                    <th class="py-2.5 px-2">Private Note</th>
+                    <th class="py-2.5 px-2 whitespace-nowrap">Risk Level</th>
+                    <th class="py-2.5 px-2 whitespace-nowrap text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="pulseTableBody" class="divide-y divide-emerald-900/50 text-xs">
+                  <tr>
+                    <td colspan="6" class="py-6 text-center text-gray-400">Loading live pulse records...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Kudos Wall Moderation & Feed -->
+          <section id="kudosSection" class="bg-[#0B2822] border border-emerald-800/60 rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-base font-bold">Kudos Wall Moderation & Feed</h2>
+                <p class="text-xs text-gray-400">Peer appreciation posts sent via mobile app</p>
+              </div>
+            </div>
+            <div id="kudosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <p class="text-xs text-gray-400 col-span-3">Loading kudos posts...</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Publish Internal Career Opening -->
+        <div id="careerSection" class="bg-[#0B2822] border border-emerald-800/60 rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <h2 class="text-base font-bold">Publish Internal Career Opening</h2>
+            <p class="text-xs text-gray-400 mb-4">Post directly to employees' mobile app Career Growth tab</p>
+
+            <form id="roleForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs text-emerald-300 mb-1">Job Title</label>
+                <input type="text" id="roleTitle" required placeholder="e.g. Senior Product Analyst"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#071F1A] border border-emerald-800/80 text-xs text-white focus:outline-none focus:border-teal-400" />
+              </div>
+
+              <div>
+                <label class="block text-xs text-emerald-300 mb-1">Department</label>
+                <input type="text" id="roleDept" required placeholder="e.g. Engineering / Operations"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#071F1A] border border-emerald-800/80 text-xs text-white focus:outline-none focus:border-teal-400" />
+              </div>
+
+              <div>
+                <label class="block text-xs text-emerald-300 mb-1">Required Skills</label>
+                <textarea id="roleSkill" rows="2" required placeholder="e.g. Leadership, Data Analytics, Agile"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-[#071F1A] border border-emerald-800/80 text-xs text-white focus:outline-none focus:border-teal-400"></textarea>
+              </div>
+
+              <button type="submit"
+                class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs transition shadow-lg">
+                Publish to Android App
+              </button>
+            </form>
+
+            <div class="mt-6">
+              <h3 class="text-xs font-semibold text-emerald-300 mb-2">Recent Published Roles</h3>
+              <div id="rolesList" class="space-y-2 max-h-56 overflow-y-auto text-xs"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- HR Ethics & Compliance Section -->
+      <section id="ethicsSection" class="bg-[#0B2822] border border-teal-800/60 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold text-teal-300 flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            HR Ethics, Data Privacy & Human-in-the-Loop Governance
+          </h2>
+          <span class="text-xs bg-teal-900/70 text-teal-200 px-3 py-1 rounded-full font-semibold whitespace-nowrap">Human Decision Always Final</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-gray-300">
+          <div class="p-3.5 rounded-xl bg-[#071F1A] border border-emerald-800/60">
+            <h4 class="font-bold text-white mb-1">1. Employee Data Privacy</h4>
+            <p>All daily pulse check-ins and private workload notes are encrypted and restricted strictly to authorized HR leads.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#071F1A] border border-emerald-800/60">
+            <h4 class="font-bold text-white mb-1">2. Zero Algorithmic Bias</h4>
+            <p>Stress and workload indicators are supportive signals only—never used for automated salary cuts or disciplinary action.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#071F1A] border border-emerald-800/60">
+            <h4 class="font-bold text-white mb-1">3. Human-in-the-Loop</h4>
+            <p>Every burnout alert requires a compassionate 1-on-1 human conversation before any HR intervention is taken.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Admin Profile Modal -->
+  <div id="adminModal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-[#0B2822] border border-teal-500/40 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-full bg-teal-700 flex items-center justify-center font-bold text-sm">HR</div>
+        <div>
+          <h3 class="text-sm font-bold text-white">HR Admin Account</h3>
+          <p class="text-xs text-teal-300">Administrator Access</p>
+        </div>
+      </div>
+      <div class="bg-[#071F1A] border border-emerald-800/70 rounded-xl p-3.5 text-xs text-gray-300 space-y-1.5 mb-5 break-all">
+        <p><span class="text-white font-semibold">Email:</span> <span id="modalAdminEmail">HR Director</span></p>
+        <p><span class="text-white font-semibold">Portal:</span> PulseGuardHR Command Center</p>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="closeAdminModal" class="px-4 py-2 rounded-xl border border-emerald-800 text-xs text-gray-300 hover:bg-emerald-900/40 transition">Close</button>
+        <button onclick="window.location.reload()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-xs text-white font-semibold transition">Refresh Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign Out Confirmation Modal -->
+  <div id="signOutModal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div class="bg-[#0B2822] border border-red-500/40 rounded-2xl p-6 w-full max-w-sm shadow-2xl">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-white">Confirm Sign Out</h3>
+          <p class="text-xs text-gray-400">Are you sure you want to sign out?</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 mt-5">
+        <button id="cancelSignOutBtn" class="px-4 py-2 rounded-xl border border-emerald-800 text-xs text-gray-300 hover:bg-emerald-900/40 transition">Cancel</button>
+        <button id="confirmSignOutBtn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-xs text-white font-semibold transition">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { auth, db, onAuthStateChanged, signOut, collection, addDoc, onSnapshot, serverTimestamp } from './firebase-config.js';
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('adminNameDisplay').textContent = user.email;
+        document.getElementById('modalAdminEmail').textContent = user.email;
+      } else {
+        window.location.href = 'index.html';
+      }
+    });
+
+    // Admin Profile Modal
+    const adminModal = document.getElementById('adminModal');
+    document.getElementById('adminProfileBtn').addEventListener('click', () => {
+      document.getElementById('modalAdminEmail').textContent = document.getElementById('adminNameDisplay').textContent;
+      adminModal.classList.remove('hidden');
+    });
+    document.getElementById('closeAdminModal').addEventListener('click', () => adminModal.classList.add('hidden'));
+    adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.add('hidden'); });
+
+    // Sign Out Confirmation Modal
+    const signOutModal = document.getElementById('signOutModal');
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      signOutModal.classList.remove('hidden');
+    });
+    document.getElementById('cancelSignOutBtn').addEventListener('click', () => {
+      signOutModal.classList.add('hidden');
+    });
+    signOutModal.addEventListener('click', (e) => {
+      if (e.target === signOutModal) signOutModal.classList.add('hidden');
+    });
+    document.getElementById('confirmSignOutBtn').addEventListener('click', async () => {
+      await signOut(auth);
+      window.location.href = 'index.html';
+    });
+
+    // Store users map
+    const usersMap = {};
+    let allPulseDocs = [];
+    let currentTab = 'all';
+
+    onSnapshot(collection(db, "users"), (snapshot) => {
+      snapshot.forEach((doc) => {
+        const u = doc.data();
+        usersMap[doc.id] = {
+          name: u.name || u.fullName || u.username || u.email || "Employee",
+          dept: u.department || u.role || "Team Member"
+        };
+      });
+      renderPulseTable();
+    });
+
+    function renderPulseTable() {
+      const tbody = document.getElementById('pulseTableBody');
+      const searchVal = document.getElementById('searchInput').value.toLowerCase();
+      tbody.innerHTML = '';
+
+      let totalScore = 0;
+      let scoreCount = 0;
+      let burnoutCount = 0;
+      let displayedRows = 0;
+
+      allPulseDocs.forEach((d) => {
+        const userInfo = usersMap[d.uid] || { name: d.employeeName || `Employee (${(d.uid || '').slice(0, 5)})`, dept: "Staff" };
+        const mood = d.mood || "Balanced";
+        const workload = d.workload || "Normal";
+        const note = d.privateNote || d.note || "No note";
+        const score = typeof d.pulseScore === 'number' ? d.pulseScore : null;
+
+        if (score !== null) {
+          totalScore += score;
+          scoreCount++;
+        }
+
+        const isHighRisk =
+          workload.toLowerCase().includes("heavy") ||
+          workload.toLowerCase().includes("high") ||
+          mood.toLowerCase().includes("low") ||
+          mood.toLowerCase().includes("stress") ||
+          mood.toLowerCase().includes("drained") ||
+          mood.toLowerCase().includes("anxious") ||
+          (score !== null && score < 60);
+
+        if (isHighRisk) burnoutCount++;
+
+        if (currentTab === 'burnout' && !isHighRisk) return;
+
+        const rowText = `${userInfo.name} ${mood} ${workload} ${note}`.toLowerCase();
+        if (searchVal && !rowText.includes(searchVal)) return;
+
+        displayedRows++;
+
+        const moodBadge = isHighRisk
+          ? `<span class="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold text-[11px]">${mood} ${score !== null ? `(${score}%)` : ''}</span>`
+          : `<span class="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30 font-semibold text-[11px]">${mood} ${score !== null ? `(${score}%)` : ''}</span>`;
+
+        const workloadBadge = workload.toLowerCase().includes("heavy")
+          ? `<span class="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/30 font-medium text-[11px]">${workload}</span>`
+          : `<span class="inline-flex items-center whitespace-nowrap px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-medium text-[11px]">${workload}</span>`;
+
+        const riskBadge = isHighRisk
+          ? `<span class="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1 rounded-full bg-red-500/20 text-red-300 border border-red-500/40 font-semibold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>High Risk</span>`
+          : `<span class="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Healthy</span>`;
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-emerald-900/25 transition">
+            <td class="py-3.5 px-2 whitespace-nowrap">
+              <div class="font-semibold text-white">${userInfo.name}</div>
+              <div class="text-[10px] text-gray-400">${userInfo.dept}</div>
+            </td>
+            <td class="py-3.5 px-2 whitespace-nowrap">${moodBadge}</td>
+            <td class="py-3.5 px-2 whitespace-nowrap">${workloadBadge}</td>
+            <td class="py-3.5 px-2 text-gray-300 max-w-[200px]">${note}</td>
+            <td class="py-3.5 px-2 whitespace-nowrap">${riskBadge}</td>
+            <td class="py-3.5 px-2 whitespace-nowrap text-right">
+              <button onclick="alert('1-on-1 Wellness Support Check-in scheduled with ${userInfo.name}!')"
+                class="inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#071F1A] border border-emerald-700 hover:border-teal-400 hover:bg-teal-900/30 text-teal-300 font-medium text-[11px] transition">
+                Schedule 1:1
+              </button>
+            </td>
+          </tr>`;
+      });
+
+      if (displayedRows === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-gray-400">No matching pulse records found.</td></tr>`;
+      }
+
+      document.getElementById('statEmployees').textContent = allPulseDocs.length;
+      document.getElementById('statBurnout').textContent = `${burnoutCount} Alerts`;
+
+      if (scoreCount > 0) {
+        const avg = Math.round(totalScore / scoreCount);
+        document.getElementById('statPulseScore').textContent = `${avg}%`;
+        const tag = document.getElementById('statPulseTag');
+        if (avg < 60) {
+          tag.textContent = "Needs Attention";
+          tag.className = "inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] bg-amber-500/20 text-amber-300";
+        } else {
+          tag.textContent = "Healthy";
+          tag.className = "inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300";
+        }
+      }
+    }
+
+    onSnapshot(collection(db, "daily_pulses"), (snapshot) => {
+      allPulseDocs = [];
+      snapshot.forEach((doc) => allPulseDocs.push(doc.data()));
+      renderPulseTable();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderPulseTable);
+
+    // Tab Switching + Back to Dashboard Bar
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const backToDashboardBar = document.getElementById('backToDashboardBar');
+    const kpiSection = document.getElementById('kpiSection');
+    const leftCol = document.getElementById('leftCol');
+    const pulseSection = document.getElementById('pulseSection');
+    const kudosSection = document.getElementById('kudosSection');
+    const careerSection = document.getElementById('careerSection');
+    const ethicsSection = document.getElementById('ethicsSection');
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      navButtons.forEach(b => {
+        if (b.getAttribute('data-tab') === tabName) {
+          b.className = "nav-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-teal-600/25 border border-teal-500/40 text-teal-200 font-medium";
+        } else {
+          b.className = "nav-btn w-full text-left flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-gray-300 hover:bg-emerald-900/40 transition";
+        }
+      });
+
+      backToDashboardBar.classList.toggle('hidden', currentTab === 'all');
+      kpiSection.classList.toggle('hidden', currentTab !== 'all');
+      leftCol.classList.toggle('hidden', currentTab === 'career' || currentTab === 'ethics');
+      pulseSection.classList.toggle('hidden', currentTab !== 'all' && currentTab !== 'pulse' && currentTab !== 'burnout');
+      kudosSection.classList.toggle('hidden', currentTab !== 'all' && currentTab !== 'kudos');
+      careerSection.classList.toggle('hidden', currentTab !== 'all' && currentTab !== 'career');
+      ethicsSection.classList.toggle('hidden', currentTab !== 'all' && currentTab !== 'ethics');
+
+      if (currentTab === 'pulse' || currentTab === 'burnout' || currentTab === 'kudos') {
+        leftCol.classList.remove('lg:col-span-2');
+        leftCol.classList.add('lg:col-span-3');
+      } else {
+        leftCol.classList.remove('lg:col-span-3');
+        leftCol.classList.add('lg:col-span-2');
+      }
+
+      document.getElementById('pulseHeading').textContent = (currentTab === 'burnout')
+        ? "Critical Burnout & Heavy Workload Alerts"
+        : "Employee Daily Pulse & Retention Risk Monitor";
+
+      renderPulseTable();
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+
+    document.getElementById('backToDashboardBtn').addEventListener('click', () => switchTab('all'));
+
+    document.querySelectorAll('.kpi-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const targetTab = card.getAttribute('data-target-tab');
+        if (targetTab) switchTab(targetTab);
+      });
+    });
+
+    onSnapshot(collection(db, "kudos"), (snapshot) => {
+      const grid = document.getElementById('kudosGrid');
+      grid.innerHTML = '';
+      document.getElementById('statKudos').textContent = snapshot.size;
+
+      if (snapshot.empty) {
+        grid.innerHTML = `<p class="text-xs text-gray-400 col-span-3">No kudos posted yet.</p>`;
+        return;
+      }
+
+      snapshot.forEach((doc) => {
+        const k = doc.data();
+        grid.innerHTML += `
+          <div class="bg-[#071F1A] border border-emerald-800/70 rounded-xl p-3.5">
+            <div class="flex justify-between items-center mb-1.5">
+              <span class="text-xs font-bold text-teal-300">To: ${k.recipient || "Teammate"}</span>
+              <span class="text-[10px] bg-teal-900/70 text-teal-200 px-2 py-0.5 rounded-full whitespace-nowrap">Kudos</span>
+            </div>
+            <p class="text-xs text-gray-200 leading-relaxed">"${k.message || "Great teamwork!"}"</p>
+            <p class="text-[10px] text-gray-400 mt-2.5">From: ${k.sender || "Colleague"}</p>
+          </div>`;
+      });
+    });
+
+    document.getElementById('roleForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "career_roles"), {
+        title: document.getElementById('roleTitle').value.trim(),
+        department: document.getElementById('roleDept').value.trim(),
+        skills: document.getElementById('roleSkill').value.trim(),
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+    });
+
+    onSnapshot(collection(db, "career_roles"), (snapshot) => {
+      const list = document.getElementById('rolesList');
+      list.innerHTML = '';
+      document.getElementById('statRoles').textContent = snapshot.size;
+
+      snapshot.forEach((doc) => {
+        const r = doc.data();
+        list.innerHTML += `
+          <div class="p-3 rounded-xl bg-[#071F1A] border border-emerald-800/70">
+            <div class="font-semibold text-white">${r.title}</div>
+            <div class="text-[11px] text-teal-300 mt-0.5">${r.department}</div>
+            <div class="text-[11px] text-gray-400 mt-0.5">${r.skills}</div>
+          </div>`;
+      });
+    });
+  </script>
+</body>
+</html>

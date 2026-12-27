@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer Shield Shape (Glowing Teal) -->
+    <path
+        android:fillColor="#1A2DD4BF"
+        android:strokeColor="#2DD4BF"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:pathData="M54,22 L80,32 V52 C80,69 68.5,83 54,88 C39.5,83 28,69 28,52 V32 Z" />
+
+    <!-- Inner Heartbeat Pulse Wave -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M36,54 H44 L48,43 L54,65 L60,47 L63,54 H72" />
+</vector>

@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.PulseGuardHR" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/teal_primary</item>
+        <item name="colorPrimaryVariant">@color/teal_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/teal_bright</item>
+        <item name="android:statusBarColor">@color/dark_bg_start</item>
+        <item name="android:windowBackground">@color/dark_bg_mid</item>
+    </style>
+</resources>

@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_dark_emerald_screen">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottomNavReset"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Top Bar -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/btnBackReset"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_dark_glass_card"
+                android:gravity="center"
+                android:text="←"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.12"
+                    android:text="DESK RESET"
+                    android:textColor="@color/teal_bright"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Quiet Space"
+                    android:textColor="@color/white"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_alignParentEnd="true"
+                android:background="@drawable/bg_dark_glass_card"
+                android:gravity="center"
+                android:text="✨"
+                android:textSize="16sp" />
+        </RelativeLayout>
+
+        <!-- 3:00 min & Breathing Pills -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvResetTimerPill"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_dark_glass_card"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="🕒  3:00 min"
+                android:textColor="@color/text_light_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/bg_dark_glass_card"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:text="🌬️  Breathing"
+                android:textColor="@color/text_light_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Concentric Breathing Circle -->
+        <FrameLayout
+            android:layout_width="210dp"
+            android:layout_height="210dp"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_dark_glass_card"
+            android:padding="22dp">
+
+            <LinearLayout
+                android:id="@+id/breathingCoreCircle"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_breathing_circle"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🌬️"
+                    android:textSize="26sp" />
+
+                <TextView
+                    android:id="@+id/tvBreathingPhase"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Ready?"
+                    android:textColor="@color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvBreathingSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Find your pace"
+                    android:textColor="@color/text_light_secondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:letterSpacing="0.12"
+            android:text="CALM YOUR NERVOUS SYSTEM"
+            android:textColor="@color/teal_bright"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Let the day soften."
+            android:textColor="@color/white"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="Follow the crystal's rhythm. Inhale as it expands, exhale as it settles."
+            android:textColor="@color/text_light_secondary"
+            android:textSize="11sp" />
+
+        <!-- Ambient Sound Card -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_dark_glass_card"
+            android:padding="14dp">
+
+            <TextView
+                android:id="@+id/iconSoundWave"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_mood_item_default"
+                android:gravity="center"
+                android:text="🎵"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="12dp"
+                android:layout_toEndOf="@id/iconSoundWave"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.1"
+                    android:text="AMBIENT SOUND"
+                    android:textColor="@color/teal_bright"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvAmbientSoundName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Crystal rain"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnChangeSound"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:padding="8dp"
+                android:text="Change"
+                android:textColor="@color/teal_glow"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <Button
+            android:id="@+id/btnBeginReset"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_teal_pill_btn"
+            android:text="Begin Reset   →"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Bottom 5-Tab Navigation Bar (Same Crisp Vector Icons as Kudos Screen) -->
+    <LinearLayout
+        android:id="@+id/bottomNavReset"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_alignParentBottom="true"
+        android:background="#081C18"
+        android:elevation="12dp"
+        android:orientation="horizontal">
+
+        <!-- Home -->
+        <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_home" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Home" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Pulse -->
+        <LinearLayout android:id="@+id/navPulse" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_pulse" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Pulse" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Reset (ACTIVE) -->
+        <LinearLayout android:id="@+id/navReset" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2.5dp" android:layout_marginBottom="6dp" android:background="#2DD4BF" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_reset" android:tint="#2DD4BF" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Reset" android:textColor="#2DD4BF" android:textSize="10sp" android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Kudos -->
+        <LinearLayout android:id="@+id/navKudos" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_kudos" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Kudos" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Career -->
+        <LinearLayout android:id="@+id/navCareer" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+            <View android:layout_width="24dp" android:layout_height="2dp" android:layout_marginBottom="6dp" android:background="@android:color/transparent" />
+            <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_nav_career" android:tint="#64748B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Career" android:textColor="#64748B" android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>
